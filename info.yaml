@@ -1,11 +1,11 @@
 # Tiny Tapeout project information
 project:
-  title:        "Semaforo G"      # Project title
+  title:        "Semaforo Dual"      # Project title
   author:       "INGENIERIA_ELECTRONICA_ZARATEVIVEROSMARIADELOURDES"      # Your name
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  "Semaforo de 3 luces R, A, V"      # One line description of what your project does
+  description:  "Two sequential traffic light sequences selected by ui[0]"      # One line description of what your project does
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  clock_hz:     100000       # Clock frequency in Hz (or 0 if not applicable)
 
   # How many tiles your design occupies? A single tile is about 340x160 uM.
   tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
@@ -23,7 +23,7 @@ project:
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: "X"
+  ui[0]: "SEL"
   ui[1]: ""
   ui[2]: ""
   ui[3]: ""
@@ -33,12 +33,12 @@ pinout:
   ui[7]: ""
 
   # Outputs
-  uo[0]: "VERDE"
-  uo[1]: "AMARILLO"
-  uo[2]: "ROJO"
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
+  uo[0]: "VERDE_1"
+  uo[1]: "AMARILLO_1"
+  uo[2]: "ROJO_1"
+  uo[3]: "VERDE_2"
+  uo[4]: "AMARILLO_2"
+  uo[5]: "ROJO_2"
   uo[6]: ""
   uo[7]: ""
 
