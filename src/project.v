@@ -1,11 +1,11 @@
 /*
- * Copyright (c) 2024 Your Name
+ * Copyright (c) 2024 Sandra Avila Baez 
  * SPDX-License-Identifier: Apache-2.0
  */
 
 `default_nettype none
 
-module tt_um_example (
+module tt_um_SEMAFORO (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
     input  wire [7:0] uio_in,   // IOs: Input path
@@ -16,12 +16,29 @@ module tt_um_example (
     input  wire       rst_n     // reset_n - low to reset
 );
 
-  // All output pins must be assigned. If not used, assign to 0.
-  assign uo_out  = ui_in + uio_in;  // Example: ou_out is the sum of ui_in and uio_in
-  assign uio_out = 0;
-  assign uio_oe  = 0;
+  // Entrada de control X
+  wire X = ui_in[0];
 
-  // List all unused inputs to prevent warnings
-  wire _unused = &{ena, clk, rst_n, 1'b0};
+  // Salidas del semáforo
+  reg verde;
+  reg amarillo;
+  reg rojo;
+
+  // TODO: Define aquí cómo cambian verde, amarillo y rojo según X, clk y rst_n
+  always @(*) begin
+    verde    = 1'b0;
+    amarillo = 1'b0;
+    rojo     = 1'b0;
+  end
+
+  assign uo_out[0]   = verde;     // VERDE
+  assign uo_out[1]   = amarillo;  // AMARILLO
+  assign uo_out[2]   = rojo;      // ROJO
+  assign uo_out[7:3] = 5'b0;
+
+  assign uio_out = 8'b0;
+  assign uio_oe  = 8'b0;
+
+  wire _unused = &{ui_in[7:1], uio_in, ena, clk, rst_n, 1'b0};
 
 endmodule
