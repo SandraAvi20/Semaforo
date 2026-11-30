@@ -20,16 +20,22 @@ module tt_um_SEMAFORO (
 
   reg [31:0] cnt;
   reg [1:0]  paso;     // 0, 1, 2
+  reg        sel_prev;
 
   reg v1, a1, r1;
   reg v2, a2, r2;
 
   always @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
-      cnt  <= 32'd0;
-      paso <= 2'd0;
+      cnt      <= 32'd0;
+      paso     <= 2'd0;
+      sel_prev <= 1'b0;
     end else if (ena) begin
-      if (cnt == STEP_CYCLES - 1) begin
+      sel_prev <= sel;
+      if (sel != sel_prev) begin
+        cnt  <= 32'd0;
+        paso <= 2'd0;
+      end else if (cnt == STEP_CYCLES - 1) begin
         cnt <= 32'd0;
         if (paso == 2'd2)
           paso <= 2'd0;
