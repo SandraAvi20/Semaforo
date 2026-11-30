@@ -1,4 +1,3 @@
-
 `default_nettype none
 
 module tt_um_SEMAFORO (
@@ -18,11 +17,16 @@ module tt_um_SEMAFORO (
   reg amarillo;
   reg rojo;
 
-
   always @(*) begin
     verde    = 1'b0;
     amarillo = 1'b0;
     rojo     = 1'b0;
+
+    if (X == 1'b0) begin
+      rojo  = 1'b1;
+    end else begin
+      verde = 1'b1;
+    end
   end
 
   assign uo_out[0]   = verde;     // VERDE
