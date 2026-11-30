@@ -1,20 +1,12 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
 
-Explain how your project works
+Semaforo G is a three-light traffic control design (**Green**, **Yellow**, and **Red**). It takes control input `X` (`ui[0]`) and drives the three light outputs `VERDE` (`uo[0]`), `AMARILLO` (`uo[1]`), and `ROJO` (`uo[2]`) according to the state or transition logic defined in the design.
 
 ## How to test
 
-Explain how to use your project
+1. Apply stimulus to input `ui[0]` (`X`) and observe the output states on `uo[0]` (`VERDE`), `uo[1]` (`AMARILLO`), and `uo[2]` (`ROJO`).
+2. Verify that the transitions between green, yellow, and red match the expected behavior for `X`.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+Three LEDs (green, yellow, and red) or a PMOD/LED indicator connected to outputs `uo[0]`–`uo[2]`, if testing on hardware.
