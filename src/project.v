@@ -1,7 +1,3 @@
-/*
- * Copyright (c) 2024 Sandra Avila Baez 
- * SPDX-License-Identifier: Apache-2.0
- */
 
 `default_nettype none
 
@@ -16,15 +12,13 @@ module tt_um_SEMAFORO (
     input  wire       rst_n     // reset_n - low to reset
 );
 
-  // Entrada de control X
   wire X = ui_in[0];
 
-  // Salidas del semáforo
   reg verde;
   reg amarillo;
   reg rojo;
 
-  // TODO: Define aquí cómo cambian verde, amarillo y rojo según X, clk y rst_n
+
   always @(*) begin
     verde    = 1'b0;
     amarillo = 1'b0;
