@@ -27,7 +27,6 @@ module tb ();
   wire VGND = 1'b0;
 `endif
 
-  // Instancia del módulo del semáforo:
   tt_um_SEMAFORO user_project (
 
       // Include power ports for the Gate Level test:
